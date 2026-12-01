@@ -157,7 +157,7 @@ footer .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32p
         <li><a href="#citations"><span class="n">4</span><span class="q">When should I park so I don't get a ticket?</span><span class="k">Prediction from 81,693 parking citations</span></a></li>
         <li><a href="#delinquency"><span class="n">3</span><span class="q">What drives U.S. mortgage delinquency?</span><span class="k">Time-series econometrics, 1991 to 2025</span></a></li>
         <li><a href="#churn"><span class="n">2</span><span class="q">Which customers will leave, and can the model run without a server?</span><span class="k">Classification, forecasting and AWS Lambda</span></a></li>
-        <li><a href="#lax"><span class="n">1</span><span class="q">How many passengers will each LAX terminal see next year?</span><span class="k">Seasonal forecasting from public records</span></a></li>
+        <li><a href="#lax"><span class="n">1</span><span class="q">How many passengers will each LAX terminal see next year?</span><span class="k">Forecasting, and fixing a model that failed its test</span></a></li>
       </ol>
     </nav>
     <p class="index-note">Numbered in the order I built them. The newest is first.</p>
@@ -269,9 +269,10 @@ footer .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32p
       <article id="lax">
         <div class="meta"><span class="n">1</span><span class="title">LAX passenger traffic</span></div>
         <h3>How many passengers will each LAX terminal see next year?</h3>
-        <p>A pipeline over the City of Los Angeles open data on passenger traffic by terminal. It queries a SQLite database, reduces 39,415 stored rows to 7,871 unique records, and fits a trend and seasonality model to each terminal. The model is judged on the latest 12 months, which it never sees in training, and automated tests cover the data and the forecasts.</p>
+        <p>A pipeline over the City of Los Angeles open data on passenger traffic by terminal. It queries a SQLite database and reduces 39,415 stored rows to 7,871 unique records.</p>
+        <p>My first model failed. One trend line fit through the 2020 collapse scored an R² of -2.13 on the 12 months held out for testing, which is worse than guessing the average. I added a seasonal baseline to beat, replaced the trend with the recent passenger level times a month-of-year index estimated outside the COVID period, and repeated the test from eleven starting years. Terminal 1 error fell from 18.8% to 7.6% and R² rose to 0.54. No version could have predicted the collapse itself, and the write-up says so.</p>
         <figure>
-          <div class="plate"><img src="img/lax.webp" width="1100" height="619" alt="Line chart of monthly passengers at LAX Terminal 1 with a 12-month forecast"></div>
+          <div class="plate"><img src="img/lax.webp" width="1100" height="550" alt="Line chart of LAX Terminal 1 passengers from 2020 to 2023. For the final 12 months the first model predicts about 470,000 a month, well below the actual 590,000, while the current model tracks the actual line closely."></div>
         </figure>
         <p class="meta">Python, SQL, pandas, scikit-learn, pytest.</p>
         <p class="links"><a href="https://github.com/lenawang1299-tech/lax-passenger-traffic-forecasting">Code on GitHub</a></p>
