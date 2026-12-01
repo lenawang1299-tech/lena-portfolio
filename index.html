@@ -147,7 +147,6 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: 0.95rem; line-hei
 .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.88rem; color: var(--muted); }
 .key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .key .w { width: 1px; height: 12px; background: var(--ink); margin: 0 11px 0 5px; }
-.picker .notes { font-family: var(--body); font-size: 0.95rem; color: var(--muted); line-height: 1.5; margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; max-width: 72ch; }
 @media (max-width: 760px) {
   .picker { padding: 14px; }
   .answers { grid-template-columns: minmax(0, 1fr); }
@@ -273,7 +272,7 @@ footer .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32p
         <div class="picker" id="lot-picker">
           <div>
             <h3>Find the lowest-risk time for your lot</h3>
-            <p class="sub">Pick a lot, the kind of day and how long you will park. The chart shows the model's prediction for each hour, and the cards show the best and worst times to be there.</p>
+            <p class="sub">Pick a lot, the kind of day and how long you will park. The chart shows the predicted chance that at least one ticket is written in that lot each hour, and the cards show the best and worst times to be there.</p>
           </div>
           <div class="controls">
             <div><label for="lp-lot">Lot</label><select id="lp-lot"></select></div>
@@ -309,11 +308,6 @@ footer .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32p
             <span><i style="background:#9DC2BA"></i>Other hours</span>
             <span><i class="w"></i>95% range</span>
           </div>
-          <ul class="notes">
-            <li>A chance here is the predicted probability that at least one ticket is written somewhere in that lot during that hour on a normal class day. It is not the chance that your car is ticketed.</li>
-            <li>Windows are ranked by their average hourly chance. Compare hours within one lot, not one lot against another, because larger lots see more tickets simply by holding more cars.</li>
-            <li>Predictions cover 7am to 9pm and exclude event days, breaks and finals.</li>
-          </ul>
         </div>
         <dl class="facts">
           <div><dt>Data</dt><dd>81,693 citations from November 2024 to November 2026, built into a panel of 56,798 lot, day and hour rows.</dd></div>
