@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lena Wang Portfolio</title>
+<meta name="description" content="Data science and economics projects by Lena Wang: parking citation forecasting, a multi-agent flight research tool, and mortgage delinquency econometrics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: the page is an index of research questions. Each project is led by the
+     question it answers; a left rail carries the order built, the right column the work. */
+  --paper: #F2F4F1;
+  --surface: #FFFFFF;
+  --ink: #14211D;
+  --muted: #55645E;
+  --line: #CDD5D0;
+  --accent: #0F6B5C;
+  --progress: #8A5E08;
+  --progress-bg: #F6EBD2;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --wrap: 1080px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.08; letter-spacing: -0.015em; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+/* Top bar */
+.top { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; font-family: var(--display); }
+.top .name { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 0.98rem; }
+.top nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+.top nav a:hover { border-bottom-color: var(--ink); }
+
+/* Hero */
+.hero { padding-top: 40px; padding-bottom: 56px; }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700; max-width: 14ch; }
+.hero .lede { margin-top: 24px; max-width: 58ch; font-size: 1.2rem; line-height: 1.55; }
+
+/* Question index */
+.index { border-top: 2px solid var(--ink); }
+.index ol { list-style: none; margin: 0; padding: 0; }
+.index li { border-bottom: 1px solid var(--line); }
+.index a {
+  display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 15rem); gap: 6px 20px; align-items: baseline;
+  padding: 16px 0; color: var(--ink); text-decoration: none;
+}
+.index .n { font-family: var(--display); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index .q { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.2; }
+.index .k { color: var(--muted); font-size: 0.98rem; line-height: 1.4; }
+.index a:hover .q { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.index-note { margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+
+/* Sections */
+section.wrap { padding-top: 72px; }
+.section-title { font-size: 1.05rem; font-weight: 600; color: var(--muted); padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+
+/* Project */
+.project { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 20px; padding: 44px 0 52px; border-bottom: 1px solid var(--line); }
+.project .n { font-family: var(--display); font-weight: 600; font-size: 1.05rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.55rem; }
+.project .body { display: grid; gap: 24px; min-width: 0; }
+.project h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); font-weight: 700; max-width: 20ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-family: var(--display); font-size: 0.98rem; color: var(--muted); }
+.meta .title { color: var(--ink); font-weight: 600; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--progress-bg); color: var(--progress); font-weight: 600; font-size: 0.9rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 44px; align-items: start; }
+.prose { display: grid; gap: 14px; max-width: 62ch; }
+.facts { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--muted); padding-top: 0.12rem; }
+.facts dd { margin: 0; font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+figure { margin: 0; min-width: 0; }
+.plate { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+figcaption { margin-top: 10px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; max-width: 70ch; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--display); font-weight: 600; }
+
+/* Seller chart (Feiwise) */
+.sellers { display: grid; gap: 7px; font-family: var(--display); font-size: 0.95rem; }
+.sellers .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.sellers .head strong { font-weight: 600; }
+.sellers .head span { color: var(--muted); }
+.row { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr) 3rem; gap: 10px; align-items: center; }
+.row .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .bar { height: 12px; background: #DCE6E2; border-radius: 2px; }
+.row .bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.row.best .bar i { background: var(--ink); }
+.row.best .who, .row.best .usd { font-weight: 700; }
+.row .usd { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Earlier work */
+.earlier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
+.earlier article { display: grid; gap: 16px; align-content: start; padding: 32px 0 40px; border-bottom: 1px solid var(--line); min-width: 0; }
+.earlier h3 { font-size: 1.55rem; font-weight: 700; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 44px; padding-top: 32px; }
+.tools { margin: 0; display: grid; border-top: 1px solid var(--line); }
+.tools div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.tools dt { font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--muted); }
+.tools dd { margin: 0; font-size: 1rem; line-height: 1.5; }
+
+footer.wrap { margin-top: 80px; padding-top: 0; padding-bottom: 64px; }
+footer .inner { border-top: 2px solid var(--ink); padding-top: 32px; }
+footer h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; }
+footer .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32px; font-family: var(--display); font-size: 1.1rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 1rem; }
+  .index a { grid-template-columns: 2rem minmax(0, 1fr); }
+  .index .k { grid-column: 2; }
+  .project { grid-template-columns: minmax(0, 1fr); }
+  .project .n { padding: 0 0 6px; }
+  .cols, .about, .earlier { grid-template-columns: minmax(0, 1fr); }
+  .plate { padding: 8px; }
+  section.wrap { padding-top: 56px; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="name" href="#top">Lena Wang</a>
+  <nav aria-label="Sections">
+    <a href="#work">Projects</a>
+    <a href="#earlier">Earlier work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>I start with a question and build until I can answer it.</h1>
+    <p class="lede">I'm Lena Wang, a Data Science and Economics student at the University of Southern California. My work sits between econometrics and machine learning, with a growing interest in causal inference and experimental design. These are the five questions I have worked on so far.</p>
+  </div>
+
+  <div class="wrap">
+    <nav class="index" aria-label="Projects by question">
+      <ol>
+        <li><a href="#feiwise"><span class="n">5</span><span class="q">What is the cheapest way to make this whole trip?</span><span class="k">Multi-agent flight research tool, in progress</span></a></li>
+        <li><a href="#citations"><span class="n">4</span><span class="q">When should I park so I don't get a ticket?</span><span class="k">Prediction from 81,693 parking citations</span></a></li>
+        <li><a href="#delinquency"><span class="n">3</span><span class="q">What drives U.S. mortgage delinquency?</span><span class="k">Time-series econometrics, 1991 to 2025</span></a></li>
+        <li><a href="#churn"><span class="n">2</span><span class="q">Which customers will leave, and can the model run without a server?</span><span class="k">Classification, forecasting and AWS Lambda</span></a></li>
+        <li><a href="#lax"><span class="n">1</span><span class="q">How many passengers will each LAX terminal see next year?</span><span class="k">Seasonal forecasting from public records</span></a></li>
+      </ol>
+    </nav>
+    <p class="index-note">Numbered in the order I built them. The newest is first.</p>
+  </div>
+
+  <section class="wrap" id="work">
+    <h2 class="section-title">Projects</h2>
+
+    <article class="project" id="feiwise">
+      <div class="n">5</div>
+      <div class="body">
+        <div class="meta"><span class="title">Feiwise</span><span>Python, FastAPI, SQLite, Claude API</span><span class="pill">In progress</span></div>
+        <h2>What is the cheapest way to make this whole trip?</h2>
+        <div class="cols">
+          <div class="prose">
+            <p>Flight search sites answer the trip you type in. Feiwise searches around it: nearby airports, flexible dates, a different city order, separate tickets. It prices the complete journey and shows every place to buy it. It never books.</p>
+            <p>The rule I care most about is that prices never come from the AI. Agents choose and explain, and code checks every price and seller they mention against the price data before anything is shown.</p>
+          </div>
+          <figure>
+            <div class="plate sellers" role="img" aria-label="Bar chart of ten sellers for one Los Angeles to Madrid flight, from 354 dollars at Aer Lingus to 513 dollars at Travomint">
+              <div class="head"><strong>LAX to Madrid, 10 Feb 2027</strong><span>one flight, ten sellers</span></div>
+              <div class="row best"><span class="who">Aer Lingus</span><span class="bar"><i style="width:69%"></i></span><span class="usd">$354</span></div>
+              <div class="row"><span class="who">Iberia</span><span class="bar"><i style="width:92.4%"></i></span><span class="usd">$474</span></div>
+              <div class="row"><span class="who">AranGrant</span><span class="bar"><i style="width:93%"></i></span><span class="usd">$477</span></div>
+              <div class="row"><span class="who">Ovago</span><span class="bar"><i style="width:93.2%"></i></span><span class="usd">$478</span></div>
+              <div class="row"><span class="who">FlightHub</span><span class="bar"><i style="width:95.1%"></i></span><span class="usd">$488</span></div>
+              <div class="row"><span class="who">OneTravel</span><span class="bar"><i style="width:95.1%"></i></span><span class="usd">$488</span></div>
+              <div class="row"><span class="who">ScholarTrip</span><span class="bar"><i style="width:95.1%"></i></span><span class="usd">$488</span></div>
+              <div class="row"><span class="who">Justfly.com</span><span class="bar"><i style="width:95.1%"></i></span><span class="usd">$488</span></div>
+              <div class="row"><span class="who">Gotogate</span><span class="bar"><i style="width:99.4%"></i></span><span class="usd">$510</span></div>
+              <div class="row"><span class="who">Travomint</span><span class="bar"><i style="width:100%"></i></span><span class="usd">$513</span></div>
+            </div>
+            <figcaption>The same Aer Lingus itinerary through Dublin, priced by ten sellers in one saved response from the price service. One business-class listing is left out.</figcaption>
+          </figure>
+        </div>
+        <dl class="facts">
+          <div><dt>Built so far</dt><dd>A price service with an HTTP API and command line: one-way, return and multi-city search, seller lists with bag fees, tracked trips with price-drop events, a search budget and cache.</dd></div>
+          <div><dt>Tested</dt><dd>A feasibility study came first. Google Flights data through SerpApi returned real fares for 7 of 7 test searches. Offline test suites cover the price service, the test harness and the agent checks.</dd></div>
+          <div><dt>Prototype</dt><dd>An orchestrator agent that calls search tools, and a deal analyst that returns a validated report.</dd></div>
+          <div><dt>Next</dt><dd>Full agent coordination, a website, and trip alerts by WhatsApp.</dd></div>
+          <div><dt>Context</dt><dd>Class final project that I plan to continue as a product.</dd></div>
+        </dl>
+        <p class="links"><a href="https://github.com/lenawang1299-tech/travel-agency">Code on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="project" id="citations">
+      <div class="n">4</div>
+      <div class="body">
+        <div class="meta"><span class="title">USC parking citations</span><span>R, glmnet, randomForest, ggplot2</span></div>
+        <h2>When should I park so I don't get a ticket?</h2>
+        <div class="prose">
+          <p>Two years of USC parking citations, turned into a yes or no question for every lot, class day and hour: was at least one ticket written? I fit a separate model for each of the 11 busiest main-campus lots, so a lot is only ever compared with itself and its size cannot distort the answer.</p>
+          <p>Six methods were trained on Fall 2024 through Spring 2026 and judged on a semester none of them had seen, Fall 2026. Lasso logit predicted best and is the model behind the chart below.</p>
+        </div>
+        <figure>
+          <div class="plate"><img src="img/citations.webp" width="1500" height="1163" alt="Heatmap of the predicted chance of a ticket for 11 USC lots by hour from 7am to 8pm, weekdays and weekends. Weekday middays are darkest, with Downey Way at 54 percent at noon. Evenings and weekends are light."></div>
+          <figcaption>Predicted chance that at least one ticket is written in a lot during each hour, from the lasso logit model with recent semesters weighted more heavily.</figcaption>
+        </figure>
+        <dl class="facts">
+          <div><dt>Data</dt><dd>81,693 citations from November 2024 to November 2026, built into a panel of 56,798 lot, day and hour rows.</dd></div>
+          <div><dt>Result</dt><dd>Lasso logit reached an average AUC of 0.760 on the held-out semester, against 0.689 for a baseline of past ticket rates.</dd></div>
+          <div><dt>Finding</dt><dd>Weekday middays are riskiest and evenings are safest. At Downey Way the predicted chance falls from 54% at noon to 5% at 8pm.</dd></div>
+          <div><dt>Checks</dt><dd>Bootstrap confidence intervals on every prediction. Keeping event days in the data leaves the method ranking unchanged.</dd></div>
+          <div><dt>My part</dt><dd>Panel construction, modeling, validation and write-up. Fangyu Liu collected the data. Only lot-by-hour aggregates are published, never individual records.</dd></div>
+        </dl>
+        <p class="links"><a href="https://github.com/lenawang1299-tech/usc-parking-citations">Code on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="project" id="delinquency">
+      <div class="n">3</div>
+      <div class="body">
+        <div class="meta"><span class="title">Mortgage delinquency regression</span><span>Python, statsmodels, GitHub Actions</span></div>
+        <h2>What drives U.S. mortgage delinquency?</h2>
+        <div class="prose">
+          <p>A study of quarterly delinquency on single-family mortgages at U.S. commercial banks, using Federal Reserve data. It tests how unemployment, mortgage rates, house-price growth and GDP growth relate to delinquency across the 2008 crisis and the COVID forbearance period.</p>
+          <p>The residuals turned out to be both heteroskedastic and serially correlated, so the final model reports Newey-West standard errors. The paper reads its estimates as associations and says plainly that the design does not establish cause.</p>
+        </div>
+        <figure>
+          <div class="plate"><img src="img/delinquency.webp" width="1400" height="644" alt="Line chart from 1991 to 2025. Mortgage delinquency rises from about 2 percent to above 11 percent after the 2008 crisis, following unemployment. During COVID unemployment spikes to 13 percent while delinquency stays near 2 to 3 percent."></div>
+          <figcaption>Delinquency followed unemployment up after 2008. In 2020 unemployment spiked and reported delinquency barely moved, which is the forbearance effect the model estimates.</figcaption>
+        </figure>
+        <dl class="facts">
+          <div><dt>Data</dt><dd>140 quarterly observations, 1991 Q1 to 2025 Q4, from the St. Louis Fed's FRED database.</dd></div>
+          <div><dt>Result</dt><dd>One more point of unemployment goes with about 14.4% higher delinquency. One more point of house-price growth goes with about 4.8% lower. Adjusted R² is 0.81.</dd></div>
+          <div><dt>Finding</dt><dd>Reported delinquency was about 54% lower during the COVID forbearance period than the other variables predict.</dd></div>
+          <div><dt>Checks</dt><dd>Variance inflation factors, Breusch-Pagan and White tests, Breusch-Godfrey test, and a Cochrane-Orcutt comparison. A workflow reruns the whole analysis on every push.</dd></div>
+          <div><dt>My part</dt><dd>I cleaned and prepared the dataset, built the models and analyzed the results. This was a four-person team project for ECON 318, and the full research paper is in the repository.</dd></div>
+        </dl>
+        <p class="links"><a href="https://github.com/lenawang1299-tech/delinquency-rate-regression">Code and paper on GitHub</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap" id="earlier">
+    <h2 class="section-title">Earlier work</h2>
+    <div class="earlier">
+      <article id="churn">
+        <div class="meta"><span class="n">2</span><span class="title">Applied predictive analytics</span></div>
+        <h3>Which customers will leave, and can the model run without a server?</h3>
+        <p>Five churn classifiers compared on telecom customer data, with gradient boosting best at 0.843 ROC-AUC. A lightweight model was exported as a 7.4 KB file and served through AWS Lambda, where it scored 7,043 rows in about 3.7 seconds. The same project forecasts Bitcoin with an LSTM, using strict chronological splits to keep future data out of training.</p>
+        <figure>
+          <div class="plate"><img src="img/churn.webp" width="1100" height="611" alt="Bar chart comparing ROC-AUC across the churn models"></div>
+        </figure>
+        <p class="meta">Python, scikit-learn, Keras, AWS Lambda. Three-person team project.</p>
+        <p class="links"><a href="https://github.com/lenawang1299-tech/applied-predictive-analytics">Code on GitHub</a></p>
+      </article>
+      <article id="lax">
+        <div class="meta"><span class="n">1</span><span class="title">LAX passenger traffic</span></div>
+        <h3>How many passengers will each LAX terminal see next year?</h3>
+        <p>A pipeline over the City of Los Angeles open data on passenger traffic by terminal. It queries a SQLite database, reduces 39,415 stored rows to 7,871 unique records, and fits a trend and seasonality model to each terminal. The model is judged on the latest 12 months, which it never sees in training, and automated tests cover the data and the forecasts.</p>
+        <figure>
+          <div class="plate"><img src="img/lax.webp" width="1100" height="619" alt="Line chart of monthly passengers at LAX Terminal 1 with a 12-month forecast"></div>
+        </figure>
+        <p class="meta">Python, SQL, pandas, scikit-learn, pytest.</p>
+        <p class="links"><a href="https://github.com/lenawang1299-tech/lax-passenger-traffic-forecasting">Code on GitHub</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <h2 class="section-title">About</h2>
+    <div class="about">
+      <div class="prose">
+        <p>I study Data Science and Economics at USC. Economics taught me to ask what an estimate does and does not show. Data science gave me the tools to test that on real data and to ship the result as something people can use.</p>
+        <p>Across these projects I keep returning to the same habits: hold out data the model has never seen, write down what a result cannot claim, and make the work reproducible from one command.</p>
+      </div>
+      <dl class="tools">
+        <div><dt>Languages</dt><dd>Python, R, SQL</dd></div>
+        <div><dt>Modeling</dt><dd>scikit-learn, glmnet, statsmodels, TensorFlow and Keras</dd></div>
+        <div><dt>Methods</dt><dd>Regression diagnostics, regularized models, time-series validation, bootstrap intervals</dd></div>
+        <div><dt>Engineering</dt><dd>FastAPI, SQLite, AWS Lambda, GitHub Actions, pytest</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="contact">
+ <div class="inner">
+  <h2>Get in touch</h2>
+  <div class="contact">
+    <a href="mailto:lenawang1299@gmail.com">lenawang1299@gmail.com</a>
+    <a href="https://github.com/lenawang1299-tech">github.com/lenawang1299-tech</a>
+  </div>
+ </div>
+</footer>
+
+</body>
+</html>
