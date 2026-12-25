@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor Portal — Lena Wang</title>
+<meta name="description" content="Case study: a private investor portal for real-estate funds, serving two firms from one database with row-level security.">
+<meta property="og:title" content="Investor Portal — case study">
+<meta property="og:image" content="https://lenawang1299-tech.github.io/lena-portfolio/assets/img/social.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='white'%3ELW%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">Lena Wang</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#work">Projects</a>
+      <a href="./" aria-current="page">Investor Portal</a>
+      <a href="../lp-reporting/">LP Reporting</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Case study · In production</div>
+      <h1>Investor Portal</h1>
+      <p class="lede">A private portal for the investors (LPs) of real-estate funds, and the admin tools the firm's team
+        runs it with. One program and one database serve two firms, each with its own site, brand and team.</p>
+      <div class="actions">
+        <a class="btn primary" href="demo/">Live demo: Northwind Capital</a>
+        <a class="btn" href="demo-kestrel/">Live demo: Kestrel Funds</a>
+        <a class="btn" href="https://github.com/lenawang1299-tech/fund-investor-portal">Code on GitHub</a>
+      </div>
+      <p class="small muted" style="margin-top:14px">The demos run in your browser with made-up data. Nothing you type is
+        saved or sent anywhere. Choose <b>Enter as an investor</b> or <b>Enter as admin</b>.</p>
+      <ul class="stats">
+        <li><b>2 firms</b><span>one database, kept apart by database rules</span></li>
+        <li><b>39 tables</b><span>every one locked by row-level security</span></li>
+        <li><b>188</b><span>browser scenarios, run on both firms' sites</span></li>
+        <li><b>0</b><span>frameworks: one HTML file, plain JavaScript</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <figure class="frame"><img src="../assets/img/portal-dashboard.webp" width="1600" height="1000" alt="Investor dashboard: contributions, distributions, commitments, a capital call due, and a form to sign"></figure>
+      <figcaption>The investor's dashboard: totals, a capital call awaiting a response, and a form to sign and return.</figcaption>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The problem</h2>
+      <p>Investors' statements, tax documents and capital-call notices lived in an outside platform and in email. The firm
+        wanted its own portal, under its own brand, with the team in control of exactly who sees what. Partway through,
+        a second sponsor that co-invests on some of the same deals joined the system. Its investors had to be able to
+        see the shared deals, while neither firm could ever see the other's investors.</p>
+      <h2 style="margin-top:40px">What I built</h2>
+      <div class="grid two">
+        <div>
+          <h3>For investors</h3>
+          <ul class="checks">
+            <li>Dashboard, investments, accounts (trusts, IRAs, LLCs, joint accounts) and distributions</li>
+            <li>Capital calls with a response, and forms to sign and return</li>
+            <li>Statements, K-1s and tax forms from a private file store, by short-lived links</li>
+            <li>New offerings with an "I'm interested" request</li>
+            <li>Profile changes, contacts who share an account, tax IDs they add themselves</li>
+            <li>Phone, tablet and dark layouts; a four-step welcome tour</li>
+          </ul>
+        </div>
+        <div>
+          <h3>For the team</h3>
+          <ul class="checks">
+            <li>Overview, deals, investors, statements, investor communication, investments and NOI</li>
+            <li>Roles: owner, admin, viewer; "view as investor" shows exactly what one investor sees</li>
+            <li>Invite-only sign-in; sign-up requests reviewed before anyone gets in</li>
+            <li>Capital activity: contributions, adjustments, exits, with one-step undo</li>
+            <li>An activity log of every change: who, when, before and after</li>
+            <li>CSV exports and printable statements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>A closer look</h2>
+      <div class="gallery">
+        <figure><div class="frame"><img src="../assets/img/portal-admin.webp" width="1600" height="1000" loading="lazy" alt="Admin overview: totals across all investors, deals table and action items"></div>
+          <figcaption>The team's overview: every deal, what was raised and paid, and what needs attention.</figcaption></figure>
+        <figure><div class="frame"><img src="../assets/img/portal-kestrel.webp" width="1600" height="1000" loading="lazy" alt="The same dashboard in the second firm's colours and logo"></div>
+          <figcaption>The same program as the second firm's site: its own logo, colours, emails and team.</figcaption></figure>
+        <figure><div class="frame"><img src="../assets/img/portal-taxid.webp" width="1600" height="1000" loading="lazy" alt="Profile page with tax IDs shown as the last four digits, with Show and Change buttons"></div>
+          <figcaption>Tax IDs: stored encrypted, shown as the last 4 digits. Show reveals the number for 30 seconds and is logged.</figcaption></figure>
+        <figure><div class="frame"><img src="../assets/img/portal-activity.webp" width="1600" height="1000" loading="lazy" alt="Activity log listing changes with who made them and what changed"></div>
+          <figcaption>The activity log: every change by the team or the system, with the values before and after.</figcaption></figure>
+        <figure><div class="frame"><img src="../assets/img/portal-deals.webp" width="1600" height="1000" loading="lazy" alt="Deals page with a deal marked Shared"></div>
+          <figcaption>A shared deal. The other firm's holders appear only as numbered rows, never by name.</figcaption></figure>
+        <figure><div class="frame"><img src="../assets/img/portal-tour.webp" width="1600" height="1000" loading="lazy" alt="Welcome tour card over the dashboard"></div>
+          <figcaption>The welcome tour on a first visit. It never shows to the team or in "view as investor".</figcaption></figure>
+      </div>
+      <div class="phone-row" style="margin-top:36px">
+        <div class="frame"><img src="../assets/img/portal-phone.webp" width="480" height="1039" loading="lazy" alt="The dashboard on a phone"></div>
+        <div>
+          <h3>On a phone</h3>
+          <p class="muted">Every page is tested at phone and tablet width: the menu becomes a list at the top, and wide
+            tables scroll inside their own box instead of the page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it is built</h2>
+      <div class="arch" role="group" aria-label="Architecture">
+        <div class="box">
+          <h3>Browser</h3>
+          <ul><li>One HTML file, about 4,800 lines of plain JavaScript and CSS</li><li>Holds only the public key</li><li>Third-party code served from the site, pinned by version</li></ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="box">
+          <h3>Supabase</h3>
+          <ul><li>Postgres: tables, functions, triggers (about 6,200 lines of SQL)</li><li>Row-level security on every table</li><li>Auth: invite-only email sign-in</li><li>Storage: private bucket, signed links</li><li>Edge function (TypeScript) for invites and emails</li></ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="box">
+          <h3>Two sites</h3>
+          <ul><li>A Python build writes one folder per firm from that firm's names, colours, logo and emails</li><li>The build stops if any secret key is in the output</li><li>Firebase Hosting with a strict Content-Security-Policy</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Privacy and security decisions</h2>
+      <div class="grid two">
+        <ul class="checks">
+          <li><b>Rules live in the database.</b> Every table is closed by default and opened by row-level security, so a
+            bug in a screen cannot show data the rules forbid.</li>
+          <li><b>Two firms, one database.</b> Each firm's team sees only its own investors. On a shared deal it sees the
+            other firm's holders only as numbered rows ("Kestrel Investor 3") or one line per class: never a name, email
+            or address.</li>
+          <li><b>Tax IDs.</b> Encrypted with a key kept in Supabase Vault. The team sees the last 4 digits; only the
+            investor (or a top owner) can show the whole number, 20 times an hour at most, and each Show is logged.
+            Joint accounts hold both owners' numbers.</li>
+        </ul>
+        <ul class="checks">
+          <li><b>Invite-only sign-in.</b> No open sign-up. A request to join is reviewed by the team first.</li>
+          <li><b>Secrets never reach the browser.</b> The build scans its own output for secret-key patterns and refuses
+            to finish if it finds one.</li>
+          <li><b>Locked history.</b> After the move from the old platform, no new record can be added as if it came from
+            there, by anyone, the loader's own key included.</li>
+          <li><b>Error reports without personal data.</b> Optional error tracking strips emails, ids, keys and numbers before
+            anything leaves the browser.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Testing</h2>
+      <table class="table">
+        <thead><tr><th>Test</th><th>What it checks</th></tr></thead>
+        <tbody>
+          <tr><td>Build checks (42)</td><td>Both sites build; the guard catches planted keys; assets, policy and email templates are right</td></tr>
+          <tr><td>Browser run (188 scenarios)</td><td>Every screen as investor, owner, admin and viewer, on both firms' sites, with screenshots; run before every release</td></tr>
+          <tr><td>Screen tests</td><td>Tax IDs, activity log, activated accounts, feedback: on both sites</td></tr>
+          <tr><td>Separation probes (8)</td><td>Each logs in as one firm and tries to read or change the other's rows, inside a transaction that is always rolled back</td></tr>
+          <tr><td>Live checks</td><td>Database changes run in one transaction with checks inside; any failed check rolls the whole change back</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>My role</h2>
+      <p>I owned the project from first plan to production: I set the requirements, made the product, privacy and
+        security decisions (each recorded with its reason), released a change only after it passed the full test runs,
+        ran the database changes, and wrote the step-by-step guides the team uses to run it. I worked with Claude Code, an AI
+        coding agent, to write the code.</p>
+      <p class="note">This page and the demos use two made-up firms, Northwind Capital and Kestrel Funds. Every person,
+        deal, amount, logo and photo is invented. The code on GitHub is a cleaned copy with no real data, keys or
+        account details.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lena Wang · <a href="../">Home</a></span>
+    <span>All firm names, people and figures on this page are made up.</span>
+  </div>
+</footer>
+</body>
+</html>

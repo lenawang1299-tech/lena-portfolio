@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lena Wang Portfolio</title>
-<meta name="description" content="Data science and economics projects by Lena Wang: parking citation forecasting, a multi-agent flight research tool, and mortgage delinquency econometrics.">
+<meta name="description" content="Data science and economics projects by Lena Wang: an investor portal for two firms, an AI pipeline for investor reports, parking citation forecasting, a multi-agent flight research tool, and mortgage delinquency econometrics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -94,6 +94,7 @@ figure { margin: 0; min-width: 0; }
 .plate { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
 figcaption { margin-top: 10px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; max-width: 70ch; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--display); font-weight: 600; }
+.plate a { display: block; }
 
 /* Seller chart (Feiwise) */
 .sellers { display: grid; gap: 7px; font-family: var(--display); font-size: 0.95rem; }
@@ -218,12 +219,14 @@ footer .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32p
 <main id="top">
   <div class="wrap hero">
     <h1>Lena Wang. Data science and economics.</h1>
-    <p class="lede">I'm a student at the University of Southern California. My work sits between econometrics and machine learning, with a growing interest in causal inference and experimental design. These are the five questions I have worked on so far.</p>
+    <p class="lede">I'm a student at the University of Southern California. My work sits between econometrics and machine learning, with a growing interest in causal inference and experimental design. These are the seven questions I have worked on so far.</p>
   </div>
 
   <div class="wrap">
     <nav class="index" aria-label="Projects by question">
       <ol>
+        <li><a href="#portal"><span class="n">7</span><span class="q">How can two firms share one investor portal and never see each other's investors?</span><span class="k">Web app on Postgres row-level security, with a live demo</span></a></li>
+        <li><a href="#reporting"><span class="n">6</span><span class="q">Can AI draft the monthly investor reports and still get every figure right?</span><span class="k">Claude pipeline where code checks every figure</span></a></li>
         <li><a href="#feiwise"><span class="n">5</span><span class="q">What is the cheapest way to make this whole trip?</span><span class="k">Multi-agent flight research tool, in progress</span></a></li>
         <li><a href="#citations"><span class="n">4</span><span class="q">When should I park so I don't get a ticket?</span><span class="k">Prediction from 81,693 parking citations</span></a></li>
         <li><a href="#delinquency"><span class="n">3</span><span class="q">What drives U.S. mortgage delinquency?</span><span class="k">Time-series econometrics, 1991 to 2025</span></a></li>
@@ -236,6 +239,59 @@ footer .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 32p
 
   <section class="wrap" id="work">
     <h2 class="section-title">Projects</h2>
+
+    <article class="project" id="portal">
+      <div class="n">7</div>
+      <div class="body">
+        <div class="meta"><span class="title">Investor Portal</span><span>JavaScript, Postgres, Supabase, Firebase Hosting, Playwright</span><span>In production</span></div>
+        <h2>How can two firms share one investor portal and never see each other's investors?</h2>
+        <div class="cols">
+          <div class="prose">
+            <p>A private portal where the investors of real-estate funds see their positions, distributions, capital calls and tax documents, and where the firm's team manages deals, investors and statements. One program and one database serve two firms, each with its own site, brand and team.</p>
+            <p>The rule I care most about is that privacy lives in the database, not in the screens. Every table is closed by default and opened by row-level security, so a bug in a page cannot show data the rules forbid.</p>
+          </div>
+          <figure>
+            <div class="plate"><a href="investor-portal/demo/"><img src="assets/img/portal-dashboard.webp" width="1600" height="1000" alt="Investor dashboard of the demo portal: totals for contributions, distributions and commitments, a capital call awaiting a response, and a form to sign"></a></div>
+            <figcaption>The investor dashboard in the live demo. The firms, people and figures shown are made up.</figcaption>
+          </figure>
+        </div>
+        <dl class="facts">
+          <div><dt>Built</dt><dd>One HTML file of plain JavaScript, about 4,800 lines, on about 6,200 lines of SQL: 39 tables, each locked by row-level security. Invite-only email sign-in, a private file store, and a build that writes one site per firm.</dd></div>
+          <div><dt>Two firms</dt><dd>Each team sees only its own investors. On a deal both firms share, the other firm's holders appear as numbered rows, never by name, email or address.</dd></div>
+          <div><dt>Tax IDs</dt><dd>Stored encrypted and shown as the last 4 digits. Only the investor or a top owner can show the whole number, at most 20 times an hour, and each time is logged.</dd></div>
+          <div><dt>Tested</dt><dd>188 browser scenarios run on both firms' sites before every release, plus 8 database probes that log in as one firm and try to read or change the other's rows.</dd></div>
+          <div><dt>My part</dt><dd>I led the project from first plan to production: requirements, the privacy and security decisions, testing and release. I worked with Claude Code, an AI coding agent, to write the code.</dd></div>
+          <div><dt>Context</dt><dd>Built for a multifamily real-estate investment firm. The public copy uses two made-up firms and has no real data, keys or account details.</dd></div>
+        </dl>
+        <p class="links"><a href="investor-portal/demo/">Try the live demo</a><a href="investor-portal/">Case study</a><a href="https://github.com/lenawang1299-tech/fund-investor-portal">Code on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="project" id="reporting">
+      <div class="n">6</div>
+      <div class="body">
+        <div class="meta"><span class="title">LP Reporting Automation</span><span>Python, Claude API, Google Slides and Drive, Slack, Cloud Run</span><span>In production</span></div>
+        <h2>Can AI draft the monthly investor reports and still get every figure right?</h2>
+        <div class="cols">
+          <div class="prose">
+            <p>Every month each property and fund needs an investor report deck and a recap email. A scheduled job drafts them from the asset-management team's decks: Claude reads the figures and rewrites only the paragraphs that changed.</p>
+            <p>The rule I care most about is that the model never picks a number. Code fixes each figure from the tables first, the draft must use those values, and checks prove it did. A figure that fails a check is written in red and listed for a person to decide. Nothing is sent automatically.</p>
+          </div>
+          <figure>
+            <div class="plate"><a href="lp-reporting/"><img src="assets/img/lp-pipeline.svg" width="1600" height="1000" alt="Diagram of the pipeline in six steps: find the source decks, ask one question in Slack, Claude drafts, code checks, build the decks, a person reviews"></a></div>
+            <figcaption>One month in six steps. The case study has the full flow and a made-up sample of the output.</figcaption>
+          </figure>
+        </div>
+        <dl class="facts">
+          <div><dt>How it runs</dt><dd>A container on Cloud Run, started each day from the 22nd to the 28th. It waits until each source deck has not changed for 24 hours, and asks investor relations one question in Slack before it drafts.</dd></div>
+          <div><dt>AI steps</dt><dd>Seven, each with its own prompt and one job: read figures off table pictures, compare with last month, draft, fact-check, write the recap email.</dd></div>
+          <div><dt>Checks</dt><dd>Five in code: each figure agrees with its table and reconciles, kept text comes through character for character, names take the right form, and contents pages point at the right slides.</dd></div>
+          <div><dt>My part</dt><dd>I led the project: the monthly process it follows, what the automation may and may not do, the checks it must pass, and the practice runs. I worked with Claude Code to write the code.</dd></div>
+          <div><dt>Context</dt><dd>Built for the same firm. The code handles real investor reports, so it is not published; the case study uses made-up examples.</dd></div>
+        </dl>
+        <p class="links"><a href="lp-reporting/">Case study</a></p>
+      </div>
+    </article>
 
     <article class="project" id="feiwise">
       <div class="n">5</div>

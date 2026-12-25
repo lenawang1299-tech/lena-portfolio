@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP Reporting Automation — Lena Wang</title>
+<meta name="description" content="Case study: a scheduled pipeline that drafts monthly investor report decks and recap emails with Claude, checks every figure in code, and hands off to a person for review.">
+<meta property="og:title" content="LP Reporting Automation — case study">
+<meta property="og:image" content="https://lenawang1299-tech.github.io/lena-portfolio/assets/img/social.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='white'%3ELW%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">Lena Wang</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#work">Projects</a>
+      <a href="../investor-portal/">Investor Portal</a>
+      <a href="./" aria-current="page">LP Reporting</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Case study · In production monthly</div>
+      <h1>LP Reporting Automation</h1>
+      <p class="lede">Every month, each property and fund needs an investor report deck and a recap email. This job
+        drafts them from the asset-management team's decks: Claude reads and writes, code checks every figure, and a
+        person reviews before anything is sent.</p>
+      <p class="small muted">The code handles real investor reports, so it is not published. The examples below are
+        made up.</p>
+      <ul class="stats">
+        <li><b>22nd–28th</b><span>runs on its own every day of that week</span></li>
+        <li><b>7 AI steps</b><span>each with its own prompt and one job</span></li>
+        <li><b>5 code checks</b><span>figures, kept text, names, page numbers</span></li>
+        <li><b>0 sent</b><span>automatically: a person sends every report</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>The problem</h2>
+      <p>Each month the asset-management team files a deck per property. Investor relations then rewrote each
+        investor report by hand: copying figures out of tables that were often pasted pictures, rewriting the
+        commentary in the house style, building the fund reports from their properties' pages, and drafting a recap
+        email for each. The work was repetitive and small errors were easy to make: a figure taken from the year's
+        column instead of the month's, or contents-page numbers that no longer matched the slides.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How a month runs</h2>
+      <ol class="flow">
+        <li><b>Find the sources <span class="who code">code</span></b>
+          From the 22nd, the job looks for each property's deck in its month folder in Drive and waits until it has
+          not changed for 24 hours.</li>
+        <li><b>Ask one question <span class="who person">person</span></b>
+          It asks investor relations in Slack: any capital update, or any other news outside the decks? Until there
+          is an answer it drafts nothing, sends reminders, and holds on the 28th.
+          <span class="who ai">AI</span> sorts the reply: which reports does it apply to?</li>
+        <li><b>Split the deck three ways <span class="who code">code</span></b>
+          Text, pictures and tables stored as real text are pulled out separately and labelled, so a figure always
+          says where it came from.</li>
+        <li><b>Read the figures <span class="who ai">AI</span></b>
+          Claude reads the figures off the table pictures. Code then fixes the exact value each figure must use
+          before any drafting starts: the model never chooses between two numbers.</li>
+        <li><b>Draft only what changed <span class="who ai">AI</span></b>
+          Claude compares the source with last month's report and rewrites only the paragraphs that need it, naming
+          each one by its slide and paragraph number. Outside news is rewritten in the house style. The recap email is
+          drafted the same way.</li>
+        <li><b>Check everything <span class="who code">code</span> <span class="who ai">AI</span></b>
+          Code checks that each figure agrees with its table and reconciles, that every "keep" paragraph comes
+          through character for character, that names take the right form, and that every contents entry points at
+          the right page. Claude checks each figure in the finished draft once more.</li>
+        <li><b>Build the decks <span class="who code">code</span></b>
+          Last month's Google Slides deck is copied and only the rewritten paragraphs are replaced, in place. A figure
+          that failed a check is written in bold red, or as TBC, never silently. Fund decks are assembled from their
+          properties' pages with no model at all.</li>
+        <li><b>Hand off <span class="who person">person</span></b>
+          One Slack post lists every deck with its link and recap email, and a thread of "decide these" items. A
+          tracker sheet shows where each report stands. On the 28th the month closes and anything unfinished is named.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Sample output (made up)</h2>
+      <div class="grid two">
+        <div class="mock" aria-label="Example hand-off message in Slack">
+          <div class="from">Reporting bot <small>Nov 27, 4:58 PM</small></div>
+          <p style="margin:6px 0 0">October reports are drafted. Please read each deck before sending.</p>
+          <ul>
+            <li>Willow Creek: deck · recap email ✅</li>
+            <li>Maple Court: deck · recap email ✅</li>
+            <li>Courts of Oak Hollow: deck · recap email · <span class="red">1 figure TBC</span></li>
+            <li>Northwind Multifamily Fund: deck · recap email ✅</li>
+          </ul>
+          <div class="thread">
+            <b style="color:var(--ink)">Before you send, decide these (2)</b>
+            <ul>
+              <li>Oak Hollow, slide 4: occupancy in the commentary (94.1%) and the table (93.8%) differ. Written as TBC.</li>
+              <li>Maple Court: the capital update applies to Class B only. Check the wording on slide 2.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mock" aria-label="Example of a rewritten report paragraph">
+          <div class="from">Willow Creek · slide 4, paragraph 3 <small>replaces last month's</small></div>
+          <p class="del" style="margin:10px 0 6px">Occupancy ended September at 95.2%, with 12 renewals and 9 new leases.</p>
+          <p style="margin:0 0 10px">Occupancy ended October at 95.8%, with 14 renewals and 7 new leases. Collections
+            reached <span class="red">TBC</span> of billed rent.</p>
+          <p class="small muted" style="margin:0">Checks: occupancy matches the table ✅ · renewals and leases match ✅ ·
+            collections: the commentary and the table differ, so the figure is written in red as TBC and listed for review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Design choices</h2>
+      <div class="grid two">
+        <ul class="checks">
+          <li><b>The model never picks a number.</b> Code resolves each figure from the tables first; the draft must use
+            those values, and the checks prove it did.</li>
+          <li><b>A failed check never blocks a report.</b> The figure is marked in red or TBC and listed for review, so
+            the team always gets a deck to finish rather than nothing.</li>
+          <li><b>Paragraphs by id, not by text.</b> The draft names which paragraphs it replaces; code swaps exactly
+            those and proves the rest came through unchanged.</li>
+        </ul>
+        <ul class="checks">
+          <li><b>Nothing is sent automatically.</b> The hand-off post is the review step; people send the reports.</li>
+          <li><b>Practice mode.</b> Every step runs on made-up source decks, away from the live channel, so a change is
+            tried end to end before a real month.</li>
+          <li><b>One place for each rule.</b> Prompts in one file, message templates in another, figure labels in one
+            list; each script does one job, and the main ones test themselves.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Stack</h2>
+      <table class="table">
+        <thead><tr><th>Part</th><th>What</th></tr></thead>
+        <tbody>
+          <tr><td>Language</td><td>Python 3.12; Google and Slack APIs called directly over HTTPS</td></tr>
+          <tr><td>AI</td><td>Claude through the Anthropic API, including reading figures from images; model set by one setting</td></tr>
+          <tr><td>Documents</td><td>Google Drive, Google Slides (decks built by editing a copy), Google Sheets (tracker)</td></tr>
+          <tr><td>People</td><td>Slack: the monthly question, reminders and the hand-off post</td></tr>
+          <tr><td>Runs on</td><td>A container on Google Cloud Run Jobs, started by Cloud Scheduler; working files on Cloud Storage</td></tr>
+          <tr><td>Secrets</td><td>Google Secret Manager; the container carries no key or token</td></tr>
+          <tr><td>Deploy</td><td>Cloud Build builds and deploys when a change to the job is merged into the main branch</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What's next</h2>
+      <p>A second version builds the decks straight from the financial statements into fixed templates for monthly,
+        quarterly and annual reports, instead of from the asset-management decks. It has been tested side by side
+        against real reports (most figures match; the differences trace to inputs or rounding) and waits on a few
+        business definitions before it goes live.</p>
+      <h2 style="margin-top:40px">My role</h2>
+      <p>I owned the project: I defined the monthly process it follows and what the automation may and may not do, set
+        the checks it must pass, ran the practice months, and handed it over with a runbook. I worked
+        with Claude Code, an AI coding agent, to write the code.</p>
+      <p class="note">Property and fund names, figures and messages on this page are made up. No code, data or account
+        details from the real system are published.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lena Wang · <a href="../">Home</a></span>
+    <span>All firm names, people and figures on this page are made up.</span>
+  </div>
+</footer>
+</body>
+</html>
